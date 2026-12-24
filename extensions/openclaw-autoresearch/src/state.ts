@@ -380,16 +380,18 @@ function inferMetricUnit(name: string): string {
   if (name.endsWith("_µs") || name.includes("µs")) {
     return "µs";
   }
-  if (name.endsWith("_ms") || name.includes("ms")) {
+  // Match whole name tokens so "num_params" or "rms_error" are not read as milliseconds.
+  const tokens = new Set(name.toLowerCase().split(/[^a-z0-9µ]+/));
+  if (name.endsWith("_ms") || tokens.has("ms")) {
     return "ms";
   }
   if (name.endsWith("_s") || name.includes("sec")) {
     return "s";
   }
-  if (name.endsWith("_kb") || name.includes("kb")) {
+  if (name.endsWith("_kb") || tokens.has("kb")) {
     return "kb";
   }
-  if (name.endsWith("_mb") || name.includes("mb")) {
+  if (name.endsWith("_mb") || tokens.has("mb")) {
     return "mb";
   }
   return "";

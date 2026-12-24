@@ -46,7 +46,7 @@ function ensureTitle(doc: string, sessionName: string | null): string {
 
 function upsertSection(doc: string, heading: string, body: string): string {
   const escapedHeading = heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const sectionRe = new RegExp(`(^${escapedHeading}\\n)([\\s\\S]*?)(?=^##\\s|\\Z)`, "m");
+  const sectionRe = new RegExp(`(^${escapedHeading}\\n)([\\s\\S]*?)(?=^##\\s|(?![\\s\\S]))`, "m");
   const rendered = `${heading}\n${body.trim()}\n\n`;
 
   if (sectionRe.test(doc)) {
